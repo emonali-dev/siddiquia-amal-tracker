@@ -4,7 +4,7 @@
 
 ## চালু করার নিয়ম
 1. ZIP ফাইলটি Extract করুন।
-2. `index.html`, `manifest.json`, `sw.js` GitHub repository-র root-এ আপলোড করুন।
+2. সব ফাইল GitHub repository-র root-এ আপলোড করুন।
 3. GitHub repository → Settings → Pages → Deploy from a branch নির্বাচন করুন।
 4. Branch `main`, folder `/root` নির্বাচন করে Save করুন।
 5. প্রকাশিত GitHub Pages URL খুলুন।
@@ -21,8 +21,7 @@
 - JSON ব্যাকআপ ও ইমপোর্ট
 - PWA manifest ও service worker
 
-## ডেটা সংরক্ষণ সম্পর্কে গুরুত্বপূর্ণ
-এই প্রথম সংস্করণে ডেটা আপনার ব্যবহৃত ব্রাউজারের `localStorage`-এ থাকে। এটি একই ডিভাইস/ব্রাউজারে সংরক্ষিত থাকবে; Firebase cloud sync, user login, multi-device sync এখনো যুক্ত করা হয়নি। ব্রাউজারের ডেটা মুছে গেলে ব্যাকআপ ছাড়া হিসাব ফেরত পাওয়া যাবে না। নিয়মিত Backup Download ব্যবহার করুন।
-
-## পরবর্তী Production ধাপ
-Firebase Authentication ও Firestore যুক্ত করে ব্যক্তিগত ক্লাউড ব্যাকআপ, একাধিক ডিভাইসে sync, এবং নিরাপত্তা rules স্থাপন করতে হবে। Firebase project credentials ছাড়া cloud sync সক্রিয় করা সম্ভব নয়।
+## ডেটা সংরক্ষণ
+- লগইন ছাড়া হিসাব শুধু ব্রাউজারের `localStorage`-এ থাকে।
+- ইমেইল ও পাসওয়ার্ড দিয়ে লগইন করলে হিসাব Supabase-এও থাকে এবং একাধিক ডিভাইসে একসাথে চলে। ইন্টারনেট না থাকলে গণনা ফোনে জমা হয়, সংযোগ এলে ওঠে।
+- ডাটাবেসের গঠন: `supabase/amal_sync.sql`। অ্যাপের অংশ: `cloud.js`। `supabase.js` হলো supabase-js 2.121.0 (MIT)।
