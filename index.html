@@ -52,10 +52,10 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:25px}
 </style>
 </head>
 <body>
-<header><div class="top"><div><div class="brand">☪ Siddiquia Amal Tracker</div><div class="tag">প্রতিদিনের আমল • জিকির • আধ্যাত্মিক অগ্রগতি</div></div><div class="header-actions"><button id="installBtn" class="hidden">ইনস্টল</button> <button id="syncBtn" onclick="switchTab('account')">লগইন</button></div></div></header>
+<header><div class="top"><div><div class="brand">☪ Siddiquia Amal Tracker</div><div class="tag">প্রতিদিনের আমল • জিকির • আধ্যাত্মিক অগ্রগতি</div></div><div class="header-actions"><button id="installBtn" class="hidden">ইনস্টল</button> <button id="syncBtn" onclick="switchTab('account')">☁</button></div></div></header>
 <main>
 <nav class="nav">
-<button class="active" data-tab="home">আমলের মেনু</button><button data-tab="amals">আমলসমূহ</button><button data-tab="add">নতুন আমল</button><button data-tab="report">রিপোর্ট</button><button data-tab="account">অ্যাকাউন্ট</button><button data-tab="backup">ব্যাকআপ</button>
+<button class="active" data-tab="home">আমলের মেনু</button><button data-tab="amals">আমলসমূহ</button><button data-tab="add">নতুন আমল</button><button data-tab="report">রিপোর্ট</button><button data-tab="account">অনলাইন কপি</button><button data-tab="backup">ব্যাকআপ</button>
 </nav>
 <section id="home">
 <div class="grid">
@@ -88,14 +88,12 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:25px}
 <button class="primary" type="submit">আমল সংরক্ষণ করুন</button>
 </form></div></section>
 <section id="report" class="hidden"><div class="card"><h2>আমলের রিপোর্ট</h2><p class="muted">সব আমলের সারাংশ।</p><label>কোন দিনের হিসাব দেখবেন<input id="reportDate" type="date"></label><div id="reportContent"></div></div></section>
-<section id="account" class="hidden"><div class="card"><h2>অ্যাকাউন্ট</h2>
-<div id="signedIn" class="hidden"><p><b id="accEmail"></b></p><p id="syncText" class="muted" role="status"></p><div class="controls"><button class="primary" onclick="sync()">এখনই সংরক্ষণ করুন</button><button class="secondary" id="logoutBtn">লগআউট</button></div></div>
-<form id="authForm" style="margin-top:12px"><p class="muted" style="margin:0;line-height:1.6">লগইন করলে আপনার হিসাব অনলাইনে থাকবে। নতুন ফোনে একই ইমেইল ও পাসওয়ার্ড দিলেই সব ফিরে আসবে। এই ফোনের এখনকার হিসাবও অ্যাকাউন্টে উঠে যাবে।</p>
-<label>ইমেইল<input id="email" type="email" autocomplete="username" required></label>
-<label>পাসওয়ার্ড<input id="password" type="password" autocomplete="current-password" minlength="6" required></label>
-<p id="authMsg" role="alert" style="margin:0;font-weight:650;min-height:1.4em"></p>
-<div class="form-row"><button class="primary" type="submit">লগইন</button><button class="secondary" type="button" id="signupBtn">নতুন অ্যাকাউন্ট খুলুন</button></div>
-<button class="iconbtn" type="button" id="forgotBtn">পাসওয়ার্ড ভুলে গেছেন?</button></form></div></section>
+<section id="account" class="hidden"><div class="card"><h2>অনলাইন কপি</h2>
+<p id="syncText" class="muted" role="status"></p>
+<h3 style="margin-top:16px">আপনার কোড</h3><p class="muted" style="margin:0;line-height:1.6">ফোন বদলালে বা অ্যাপ মুছে গেলে এই কোড দিয়েই সব হিসাব ফিরে আসবে। কোডটি কোথাও রেখে দিন, অন্য কাউকে দেবেন না।</p>
+<p id="myCode" style="font:800 20px ui-monospace,monospace;letter-spacing:1px;text-align:center;background:var(--soft);border-radius:12px;padding:14px 6px;user-select:all"></p>
+<div class="controls"><button class="primary" id="saveCode">কোডটি রেখে দিন</button><button class="secondary" onclick="sync()">এখনই সংরক্ষণ</button></div><p id="codeMsg" role="status" style="margin:8px 0 0;font-weight:650"></p></div>
+<div class="card" style="margin-top:12px"><h3>আগের ফোনের হিসাব ফেরত আনুন</h3><form id="codeForm"><label>আগের ফোনের কোড<input id="codeInput" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="XXXX-XXXX-XXXX-XXXX" required></label><p id="linkMsg" role="alert" style="margin:0;font-weight:650"></p><button class="primary" type="submit">হিসাব ফেরত আনুন</button></form></div></section>
 <section id="backup" class="hidden"><div class="card"><h2>ডেটা ব্যাকআপ ও পুনরুদ্ধার</h2><p class="muted">আপনার সব আমল ও গণনার JSON ব্যাকআপ ডাউনলোড করুন। অন্য ডিভাইসে এই ফাইল ইমপোর্ট করতে পারবেন।</p><div class="controls"><button class="primary" onclick="exportData()">ব্যাকআপ ডাউনলোড</button><label class="secondary" style="display:inline-flex;align-items:center;justify-content:center">ব্যাকআপ ইমপোর্ট<input id="importFile" type="file" accept="application/json" hidden></label></div><div class="notice">নিয়মিত ব্যাকআপ রাখুন। ইমপোর্ট করলে বর্তমান ডেটার সঙ্গে ব্যাকআপের ডেটা প্রতিস্থাপিত হবে।</div></div></section>
 <footer>Siddiquia Amal Tracker • ব্যক্তিগত আমল হিসাবের সহায়ক</footer>
 </main>
@@ -104,13 +102,17 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:25px}
 const KEY='siddiquia-amal-tracker-v1';
 // দিনভিত্তিক হিসাব চালুর আগের গণনা এই তারিখে রাখা হয়; ইতিহাসে দেখানো হয় না
 const BASE='1900-01-01';
-const fresh=()=>({v:2,amals:[],logs:[],remote:[],gone:[]});
+// কোডটাই অনলাইন হিসাবের চাবি: I, L, O, U বাদে ৩২ অক্ষরের ১৬ ঘর
+const newCode=()=>[...crypto.getRandomValues(new Uint8Array(16))].map(n=>'0123456789ABCDEFGHJKMNPQRSTVWXYZ'[n&31]).join('');
+const fresh=()=>online({v:2,amals:[],logs:[],remote:[],gone:[]});
+// প্রথমবার: এই ফোনের কোড বানানো, আর জমা সব হিসাব অনলাইনে তোলার জন্য চিহ্নিত করা
+function online(d){if(d.code)return d;const sums=new Map();for(const l of [...d.logs,...(d.remote||[])]){const k=l.id+'|'+l.date;sums.set(k,{id:l.id,date:l.date,count:(sums.get(k)?.count||0)+l.count,d:1})}for(const a of d.amals){a.d=1;a.at=a.at||new Date().toISOString()}for(const k of ['user','email','seen'])delete d[k];return Object.assign(d,{logs:[...sums.values()],remote:[],gone:[],code:newCode(),device:newCode()})}
 let data=load();
-function load(){try{return migrate(JSON.parse(localStorage.getItem(KEY))||fresh())}catch(e){return fresh()}}
+function load(){try{const d=JSON.parse(localStorage.getItem(KEY));return d?online(migrate(d)):fresh()}catch(e){return fresh()}}
 // v1-এ মোট গণনা আলাদা রাখা ছিল; v2-তে মোট সবসময় দিনের হিসাবের যোগফল
 function migrate(d){if(d.v===2)return d;const sums={};for(const l of d.logs)sums[l.id]=(sums[l.id]||0)+l.count;for(const a of d.amals){const diff=(a.total||0)-(sums[a.id]||0);if(diff)d.logs.push({id:a.id,date:BASE,count:diff})}return Object.assign(d,{v:2,remote:[],gone:[]})}
 function persist(){localStorage.setItem(KEY,JSON.stringify(data))}
-function save(){persist();render();if(data.user)syncSoon()}
+function save(){persist();render();window.syncSoon&&syncSoon()}
 // এই ফোন ও অন্য ডিভাইসের গণনা যোগ করে প্রতিদিনের ও মোট সংখ্যা
 let days=new Map();
 function recount(){days=new Map();for(const l of [...data.logs,...(data.remote||[])]){if(!days.has(l.id))days.set(l.id,new Map());const m=days.get(l.id);m.set(l.date,(m.get(l.date)||0)+l.count)}for(const a of data.amals){let t=0;for(const [d,c] of days.get(a.id)||[])t+=d===BASE?c:Math.max(0,c);a.total=Math.max(0,t)}}
@@ -122,7 +124,7 @@ const norm=s=>String(s).normalize('NFC').toLowerCase().replace(/ী/g,'ি').rep
 const DEFAULTS=[['দরুদ শরীফ','দরুদ'],['ইস্তেগফার','গফার'],['সুবহানাল্লাহ'],['আলহামদুলিল্লাহ'],['আল্লাহু আকবার'],['লা ইলাহা ইল্লাল্লাহ'],['লা হাওলা ওয়ালা কুওয়াতা ইল্লা বিল্লাহ','লা হাওলা'],['কুরআন তিলাওয়াত','কুরআন'],['নফল নামাজ','নফল']];
 let openId=null,shownDay=today();
 // প্রচলিত আমলগুলো একবারই যোগ হয়; আগে থেকে থাকলে বা পরে মুছে দিলে আর যোগ হয় না
-function seed(){if(data.seeded)return;for(const [name,key] of DEFAULTS)if(!data.amals.some(a=>norm(a.name).includes(norm(key||name))))data.amals.push({id:uid(),name,description:'',target:0,daily:0,startDate:today(),endDate:'',total:0,createdAt:new Date().toISOString()});data.seeded=true;persist()}
+function seed(){if(data.seeded)return;for(const [name,key] of DEFAULTS)if(!data.amals.some(a=>norm(a.name).includes(norm(key||name))))data.amals.push({id:uid(),name,description:'',target:0,daily:0,startDate:today(),endDate:'',total:0,createdAt:new Date().toISOString(),at:new Date().toISOString(),d:1});data.seeded=true;persist()}
 const bn=n=>Number(n||0).toLocaleString('bn-BD');
 const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
 function logCount(id,delta){const d=today();recount();delta=Math.max(delta,-dayCount(id,d));if(!delta)return;let l=data.logs.find(x=>x.id===id&&x.date===d);if(!l){l={id,date:d,count:0};data.logs.push(l)}l.count+=delta;l.d=1;save()}
@@ -144,11 +146,12 @@ function openAdd(){switchTab('add')}
 function resetForm(){document.getElementById('amalForm').reset();document.getElementById('editId').value='';document.getElementById('formTitle').textContent='নতুন আমল তৈরি করুন';document.getElementById('startDate').value=today()}
 function editAmal(id){let a=data.amals.find(x=>x.id===id);if(!a)return;switchTab('add');document.getElementById('editId').value=id;document.getElementById('name').value=a.name;document.getElementById('description').value=a.description||'';document.getElementById('target').value=a.target||'';document.getElementById('daily').value=a.daily||'';document.getElementById('startDate').value=a.startDate||'';document.getElementById('endDate').value=a.endDate||'';document.getElementById('formTitle').textContent='আমল সম্পাদনা করুন'}
 document.getElementById('amalForm').addEventListener('submit',e=>{e.preventDefault();let id=document.getElementById('editId').value;let obj={name:document.getElementById('name').value.trim(),description:document.getElementById('description').value.trim(),target:+document.getElementById('target').value||0,daily:+document.getElementById('daily').value||0,startDate:document.getElementById('startDate').value,endDate:document.getElementById('endDate').value};if(!obj.name)return;if(id){Object.assign(data.amals.find(x=>x.id===id),obj,{at:new Date().toISOString(),d:1})}else{data.amals.push({id:uid(),...obj,total:0,createdAt:new Date().toISOString(),at:new Date().toISOString(),d:1})}save();switchTab('home')});
-function deleteAmal(id){if(!confirm('এই আমল ও এর হিসাব মুছে ফেলবেন?'))return;data.amals=data.amals.filter(a=>a.id!==id);data.logs=data.logs.filter(l=>l.id!==id);data.remote=(data.remote||[]).filter(l=>l.id!==id);if(data.user)data.gone.push({id});save()}
+function deleteAmal(id){if(!confirm('এই আমল ও এর হিসাব মুছে ফেলবেন?'))return;data.amals=data.amals.filter(a=>a.id!==id);data.logs=data.logs.filter(l=>l.id!==id);data.remote=(data.remote||[]).filter(l=>l.id!==id);data.gone.push({id});save()}
 function backupData(){recount();return {v:2,seeded:true,amals:data.amals.map(({d,at,...a})=>a),logs:[...days].flatMap(([id,m])=>[...m].filter(([,c])=>c).map(([date,count])=>({id,date,count})))}}
 // ব্যাকআপের সংখ্যাই চূড়ান্ত: অন্য ডিভাইসের অংশ বাদ দিয়ে বাকিটা এই ফোনের গণনা হিসেবে বসে
-function restore(d){const now=new Date().toISOString(),b=migrate({v:d.v,seeded:d.seeded,amals:d.amals.filter(a=>a&&a.id&&a.name).map(a=>({...a,id:String(a.id),name:String(a.name)})),logs:d.logs.filter(l=>l&&/^\d{4}-\d\d-\d\d$/.test(l.date)&&!isNaN(new Date(l.date))&&Number.isFinite(+l.count)).map(l=>({id:String(l.id),date:l.date,count:Math.round(+l.count)}))});if(!data.user){data=b;seed();return}
-const live=new Set(data.amals.map(a=>a.id)),ids=new Map(b.amals.map(a=>[a.id,live.has(a.id)?a.id:uid()])),keep=new Set(ids.values());for(const a of data.amals)if(!keep.has(a.id))data.gone.push({id:a.id});const want=new Map();for(const l of b.logs)if(ids.has(l.id)){const k=ids.get(l.id)+'|'+l.date;want.set(k,(want.get(k)||0)+l.count)}
+function restore(d){const now=new Date().toISOString(),b=migrate({v:d.v,seeded:d.seeded,amals:d.amals.filter(a=>a&&a.id&&a.name).map(a=>({...a,id:String(a.id),name:String(a.name)})),logs:d.logs.filter(l=>l&&/^\d{4}-\d\d-\d\d$/.test(l.date)&&!isNaN(new Date(l.date))&&Number.isFinite(+l.count)).map(l=>({id:String(l.id),date:l.date,count:Math.round(+l.count)}))});
+// মুছে ফেলা আমলের id আর চলে না, তাই ফেরত আনলে নতুন id; বাকিদের একই id থাকায় পরে কোড দিলে দ্বিগুণ হয় না
+const dead=new Set([...(data.dead||[]),...data.gone.map(g=>g.id)]),ids=new Map(b.amals.map(a=>[a.id,dead.has(a.id)?uid():a.id])),keep=new Set(ids.values());for(const a of data.amals)if(!keep.has(a.id))data.gone.push({id:a.id});const want=new Map();for(const l of b.logs)if(ids.has(l.id)){const k=ids.get(l.id)+'|'+l.date;want.set(k,(want.get(k)||0)+l.count)}
 const other=new Map();data.remote=data.remote.filter(l=>keep.has(l.id));for(const l of data.remote)other.set(l.id+'|'+l.date,(other.get(l.id+'|'+l.date)||0)+l.count);const keys=new Set([...want.keys(),...other.keys(),...data.logs.filter(l=>keep.has(l.id)).map(l=>l.id+'|'+l.date)]);data.logs=[...keys].map(k=>{const i=k.lastIndexOf('|');return {id:k.slice(0,i),date:k.slice(i+1),count:(want.get(k)||0)-(other.get(k)||0),d:1}});data.amals=b.amals.map(a=>({...a,id:ids.get(a.id),at:now,d:1}))}
 function exportData(){let blob=new Blob([JSON.stringify(backupData(),null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='siddiquia-amal-backup-'+today()+'.json';a.click();URL.revokeObjectURL(url)}
 document.getElementById('importFile').addEventListener('change',async e=>{let f=e.target.files[0];if(!f)return;try{let d=JSON.parse(await f.text());if(!Array.isArray(d.amals)||!Array.isArray(d.logs))throw Error();if(confirm('বর্তমান ডেটা প্রতিস্থাপন করে ব্যাকআপ ইমপোর্ট করবেন?')){restore(d);save();alert('ব্যাকআপ সফলভাবে ইমপোর্ট হয়েছে।')}}catch(err){alert('ফাইলটি সঠিক ব্যাকআপ নয়।')}e.target.value=''});
@@ -156,7 +159,7 @@ document.getElementById('search').addEventListener('input',renderMenu);
 document.getElementById('homeList').addEventListener('click',e=>{const b=e.target.closest('[data-open]');if(b)openAmal(b.dataset.open)});
 document.getElementById('reportDate').value=today();document.getElementById('reportDate').addEventListener('change',render);
 window.addEventListener('popstate',e=>e.state&&e.state.amal?showDetail(e.state.amal):switchTab('home'));
-window.addEventListener('storage',e=>{if(e.key===KEY){data=load();render();setSync(syncState)}});
+window.addEventListener('storage',e=>{if(e.key===KEY){data=load();render();window.setSync&&setSync(syncState)}});
 // অ্যাপ খোলা অবস্থায় রাত ১২টা পার হলে "আজ" নতুন করে শুরু হয়
 function checkDay(){if(today()!==shownDay){const r=document.getElementById('reportDate');if(r.value===shownDay)r.value=today();render()}}
 setInterval(checkDay,30000);document.addEventListener('visibilitychange',checkDay);
@@ -166,6 +169,5 @@ persist();seed();render();if(history.state&&history.state.amal)showDetail(histor
 let deferredPrompt;window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredPrompt=e;document.getElementById('installBtn').classList.remove('hidden')});document.getElementById('installBtn').addEventListener('click',async()=>{if(!deferredPrompt)return;deferredPrompt.prompt();deferredPrompt=null});
 if('serviceWorker'in navigator && location.protocol.startsWith('http'))navigator.serviceWorker.register('./sw.js').catch(()=>{});
 </script>
-<script src="supabase.js" defer></script>
 <script src="cloud.js" defer></script>
 </body></html>

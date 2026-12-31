@@ -1,5 +1,5 @@
-const CACHE="siddiquia-amal-v3";
-const ASSETS=["./","./index.html","./manifest.json","./cloud.js","./supabase.js"];
+const CACHE="siddiquia-amal-v4";
+const ASSETS=["./","./index.html","./manifest.json","./cloud.js"];
 self.addEventListener("install",e=>{self.skipWaiting();e.waitUntil(caches.open(CACHE).then(c=>c.addAll(ASSETS.map(u=>new Request(u,{cache:"reload"})))))});
 // Only this app's own caches: other apps can share the same github.io origin.
 self.addEventListener("activate",e=>e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k.startsWith("siddiquia-amal-")&&k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim())));
